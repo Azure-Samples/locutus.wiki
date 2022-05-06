@@ -17,6 +17,9 @@ The following steps will accomplish this task:
 ./provision.ps1 -name <YOUR_APP_NAME> -location <LOCATION|i.e. westus2>
 ```
 
+This is a simple [PowerShell script](https://github.com/Azure-Samples/locutus/blob/main/provision.ps1) 
+that calls an `az` CLI command to provision the resources 
+needed to create and run and AzureML workspace.
 The process should look something like this while it is running:
 
 ![Setup Working](images/home/setup_working.png)
