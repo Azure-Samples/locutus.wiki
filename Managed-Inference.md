@@ -1,1 +1,1 @@
-MIR
+Standalone Deployment Instructions (coming soon...)
