@@ -16,7 +16,7 @@ az configure --defaults group=$GROUP workspace=$WORKSPACE location=$LOCATION
 
 In my case:
 
-<img width="847" alt="image" src="https://user-images.githubusercontent.com/882699/167737603-8f2ff263-9271-4257-bca6-08fde3eeface.png">
+<img width="854" alt="image" src="https://user-images.githubusercontent.com/882699/167737728-e7d57fcf-82f7-47f9-92c5-d841351e731e.png">
 
 
 ## Dataset
