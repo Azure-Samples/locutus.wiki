@@ -88,7 +88,7 @@ Here's what my output looks like:
 ![Endpoint Creation](images/mir/endpoint.png)
 
 ## Deployment
-Endpoints in AzureML can containe many deployments. These
+Endpoints in AzureML may contain many deployments. These
 deployments can also have different percentages of the 
 traffic directed to each of them. In order to match
 what you have in your workspace, a couple of changes 
@@ -168,7 +168,12 @@ of the web app deployed over in the other
 [example](https://github.com/Azure-Samples/papiro).
 Replace the `TEXT_GENERATION_ENDPOINT` with the 
 endpoint value and the `TEXT_GENERATION_KEY` with
-the corresponding key. Make sure to save the settings
+the corresponding key. 
+
+
+![Conference App Settings](images/mir/app_settings.png)
+
+Make sure to save the settings
 (the application should restart). After a few minutes
 your application is now connected to this custom
 heroic marketing text generator:
