@@ -17,7 +17,18 @@ In my case:
 
 ![Setup CLI Defaults](images/mir/setup.png)
 
-## Deployment Environment
+## Creating AzureML Workspace
+This is described in depth over in the 
+[Setup](https://github.com/Azure-Samples/locutus/wiki)
+section of the docs. In this exercise, the workspace
+was set up with the following:
+
+```
+./provision.ps1 -name grippity -location westus2
+```
+
+
+## Environment Creation
 The first step is to have the right environment. To do this, run the 
 following command:
 ```
@@ -82,10 +93,10 @@ deployments can also have different percentages of the
 traffic directed to each of them. In order to match
 what you have in your workspace, a couple of changes 
 need to be made to the [deployment.yml](https://github.com/Azure-Samples/locutus/blob/main/cloud/deployment.yml) file.
-The first is the `model: azureml:model-gpt2:18`. This 
+The first is the `model: azureml:XXXX:1`. This 
 should be changed to the registered model name and version 
 produced above (likely `model: azureml:model-gpt2:1`). 
-This is also true for the `environment: azureml:hf-transformers-inference:2`:
+This is also true for the `environment: azureml:XXXXXX:1`:
 as long as the environment matches the environment created
 earlier this will all work (it is likely `environment: azureml:hf-transformers-inference:1`). Finally, we need
 to change the `endpoint_name` to match what you named it
@@ -95,18 +106,73 @@ After making those changes,
 the following commands create an endpoint and a deployment
 in that endpoint: 
 
-(Still working on this one)
-
 ```
 az ml online-deployment create -f cloud/deployment.yml --all-traffic
 ```
 
+You will see something like:
+
+![Deployment Start](images/mir/deployment_start.png)
+
+This process takes about 10-12m in total and should produce the
+following output:
+
+![Deployment Complete](images/mir/deployment_complete.png)
+
+## Testing Your Endpoint
+
+If you navigate over to your new endpoint you should see
+something like this:
+
+![Deployment Portal](images/mir/deployment_portal.png)
+
+If you click on the `Test` tab, you can test out the endpoint.
+(**NOTE**: If you increase the length and/or increase the count,
+you could exceed the capacity of the compute type. If this
+is something you want to do, feel free to up the compute
+in the [deployment.yml](https://github.com/Azure-Samples/locutus/blob/main/cloud/deployment.yml) file.)
+
+You can copy and paste the following into the input data box:
+
+```
+{
+    "prompt": "This heroic conference will",
+    "length": 15,
+    "count": 4
+}
+```
+
+When complete, you should see something like this:
+
+![Deployment Start](images/mir/deployment_test.png)
+
+It works!!!!
 
 ## Conference App
 If you've arrived seeking to add this new endpoint to 
 the [conference app](https://github.com/Azure-Samples/papiro),
-there are just a few more steps needed to make it all work!
-* Retrieve the new endpoint and key values
-* Add them to the app settings for your Web App (the keys
-  are already there, you just need to edit them with the new
-  values and restart the app).
+there are just a few more steps needed to hook this
+brand new endpoint into the last tab.
+
+![Conference App](images/mir/conference_app.png)
+
+The first step is to retrieve this new endpoint and
+its associated key. These can be found by navigating
+to the newly created endpoint and clicking on the 
+`Consume` tab:
+
+![Consume Endpoint](images/mir/consume_endpoint.png)
+
+These 2 values need to be added to the Application Settings
+of the web app deployed over in the other 
+[example](https://github.com/Azure-Samples/papiro).
+Replace the `TEXT_GENERATION_ENDPOINT` with the 
+endpoint value and the `TEXT_GENERATION_KEY` with
+the corresponding key. Make sure to save the settings
+(the application should restart). After a few minutes
+your application is now connected to this custom
+heroic marketing text generator:
+
+![Conference App](images/mir/conference_app_complete.png)
+
+It works!!
