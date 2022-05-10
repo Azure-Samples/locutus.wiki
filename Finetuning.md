@@ -21,6 +21,11 @@ The following command registers the raw Homer file dataset:
 az ml data create -f cloud/data.yml
 ```
 
+You can verify that the dataset has been created using the Azure ML Studio:
+
+<img width="544" alt="image" src="https://user-images.githubusercontent.com/882699/167732860-f74d3403-3b8d-4770-94c1-8d1c29d1d87c.png">
+
+
 ## Environment
 There are two environment yml files in the project, one for the accelerated container, and another one for the normal one. The pipeline uses both.
 
@@ -32,6 +37,11 @@ and
 az ml environment create -f environments/base-train/base_train.yml
 ```
 These commands can take a bit of time (since containers are being built).
+
+Verify that they were created in the Azure ML Studio:
+
+<img width="670" alt="image" src="https://user-images.githubusercontent.com/882699/167732832-2c3614f3-8059-4f92-9003-d39d22b33d25.png">
+
 
 ## Components
 The following commands register each AzureML component
@@ -60,27 +70,6 @@ az ml job create -f cloud/pipeline.yml
 This take several minutes to run (we're training and
 registering a hefty language model).
 
-## Endpoint
-A couple of changes need to be made to the [deployment.yml](https://github.com/Azure-Samples/locutus/blob/main/cloud/deployment.yml) file to match the outputs in your workspace.
-The first is the `model: azureml:model-gpt2:18`. This 
-should be changed to the registered model name and version 
-produced by the AzureML pipeline above. This is also true
-for the `environment: azureml:hf-transformers-inference:2`:
-as long as the environment matches the environment created
-earlier this will all work. After making those changes,
-the following commands create an endpoint and a deployment
-in that endpoint: 
-```
-az ml online-endpoint create -f cloud/endpoint.yml
-az ml online-deployment create -f cloud/deployment.yml --all-traffic
-```
+You can check progress by going to the "Experiments" section in the Azure ML Studio, and clicking on the experiment name:
 
-## Conference App
-If you've arrived seeking to add this new endpoint to 
-the [conference app](https://github.com/Azure-Samples/papiro),
-there are just a few more steps needed to make it all work!
-* Retrieve the new endpoint and key values
-* Add them to the app settings for your Web App (the keys
-  are already there, you just need to edit them with the new
-  values and restart the app).
-
+<img width="719" alt="image" src="https://user-images.githubusercontent.com/882699/167733010-b0e74595-ad97-4899-9d7b-b12e381dbd25.png">
