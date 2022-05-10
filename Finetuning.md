@@ -14,7 +14,7 @@ that you configured your default resource group, workspace, and location, which 
 az configure --defaults group=$GROUP workspace=$WORKSPACE location=$LOCATION
 ```
 
-If you're not quite sure what to set for these variables, check your current defaults in the Azure ML Studio. This is what I see:
+If you're not quite sure what to set these variables to, check your current defaults in the Azure ML Studio. This is what I see:
 
 <img width="269" alt="image" src="https://user-images.githubusercontent.com/882699/167738075-2357f1a1-5e9c-4586-85f0-161bfc483813.png">
 
