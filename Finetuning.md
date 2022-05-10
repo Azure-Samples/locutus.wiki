@@ -54,7 +54,7 @@ Verify that they were created in the Azure ML Studio:
 
 ## Components
 The following commands register each AzureML component
-used in the training/registration pipeline.
+used in the pipeline.
 ```
 az ml component create -f components/finetune-ptca.yml
 az ml component create -f components/huggingface.yml
