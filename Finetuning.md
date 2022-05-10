@@ -9,7 +9,7 @@ There are comprehensive docs on setting up the
 [Azure CLI](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli).
 Once installed, we need to add the `az ml` CLI extension 
 ([see docs](https://docs.microsoft.com/en-us/azure/machine-learning/how-to-configure-cli?tabs=public)). The commands in this page assume
-that you configured your defaults, which you can do with the following command:
+that you configured your default resource group, workspace, and location, which you can do with the following command:
 ```
 az configure --defaults group=$GROUP workspace=$WORKSPACE location=$LOCATION
 ```
