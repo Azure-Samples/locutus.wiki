@@ -14,7 +14,11 @@ you the pre-configuration of defaults as outlined in the docs:
 az configure --defaults group=$GROUP workspace=$WORKSPACE location=$LOCATION
 ```
 
-In my case:
+If you're not quite sure what to set for these variables, check your current defaults in the Azure ML Studio. This is what I see:
+
+<img width="269" alt="image" src="https://user-images.githubusercontent.com/882699/167738075-2357f1a1-5e9c-4586-85f0-161bfc483813.png">
+
+And this is how I configured my defaults:
 
 <img width="854" alt="image" src="https://user-images.githubusercontent.com/882699/167737728-e7d57fcf-82f7-47f9-92c5-d841351e731e.png">
 
