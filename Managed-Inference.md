@@ -39,8 +39,8 @@ You will see something like this:
 ![Deployment Environment](images/mir/env_started.png)
 
 This will kick start the build of the actual environment.
-You can view the progress of that in the AML Portal (should
-take about 9-10m):
+You can view the progress of that in the AML Portal (this 
+can sometimes take a bit of time):
 
 ![Deployment Environment](images/mir/env_creating.png)
 
@@ -148,7 +148,7 @@ When complete, you should see something like this:
 
 It works!!!!
 
-## Conference App
+## Conference App Integration
 If you've arrived seeking to add this new endpoint to 
 the [conference app](https://github.com/Azure-Samples/papiro),
 there are just a few more steps needed to hook this
