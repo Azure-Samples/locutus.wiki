@@ -81,7 +81,7 @@ command:
 az ml job create -f cloud/pipeline.yml
 ```
 
-This take several minutes to run (we're training and
+This takes several minutes to run (we're training and
 registering a hefty language model).
 
 You can check progress by going to the "Experiments" section in the Azure ML Studio, and clicking on the experiment name:
