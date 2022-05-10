@@ -14,6 +14,10 @@ you the pre-configuration of defaults as outlined in the docs:
 az configure --defaults group=$GROUP workspace=$WORKSPACE location=$LOCATION
 ```
 
+In my case:
+
+<img width="847" alt="image" src="https://user-images.githubusercontent.com/882699/167737603-8f2ff263-9271-4257-bca6-08fde3eeface.png">
+
 
 ## Dataset
 The following command registers the raw Homer file dataset:
