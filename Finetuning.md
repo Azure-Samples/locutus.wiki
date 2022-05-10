@@ -47,9 +47,9 @@ az ml component create -f components/register_model.yml
 
 This command creates and runs the ML pipeline. The
 first step is to change the target compute to match
-the name of the compute cluster in your workspace.
-This should be changed in the [pipeline.yml](https://github.com/Azure-Samples/locutus/blob/main/cloud/pipeline.yml)
-file &mdash; change `compute: nc24rs-v3-gpu-cluster` to match
+the name of your compute cluster.
+Go to the [pipeline.yml](https://github.com/Azure-Samples/locutus/blob/main/cloud/pipeline.yml)
+file and change `compute: nc24rs-v3-gpu-cluster` to match
 the name of your cluster, which you can find by navigating to "Compute" and then "Compute clusters" in the Azure ML UI. Now you're ready to run this 
 command:
 
