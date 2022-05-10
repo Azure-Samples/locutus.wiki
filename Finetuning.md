@@ -62,6 +62,11 @@ az ml component create -f components/process.yml
 az ml component create -f components/register_model.yml
 ```
 
+You can verify these were created by checking the Azure ML Studio:
+
+<img width="706" alt="image" src="https://user-images.githubusercontent.com/882699/167741022-575f4028-d848-406d-9480-4ab41e677f20.png">
+
+
 ## Pipeline
 
 This command creates and runs the ML pipeline. The
