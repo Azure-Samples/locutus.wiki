@@ -25,11 +25,11 @@ az ml data create -f cloud/data.yml
 There are two environment yml files in the project, one for the accelerated container, and another one for the normal one. The pipeline uses both.
 
 ```
-az ml environment create -f environments/ptca-train/ptca-hf-transformer-train
+az ml environment create -f environments/ptca-train/ptca_train.yml
 ```
 and 
 ```
-az ml environment create -f environments/base-train/base-hf-transformer-train
+az ml environment create -f environments/base-train/base_train.yml
 ```
 These commands can take a bit of time (since containers are being built).
 
@@ -37,10 +37,10 @@ These commands can take a bit of time (since containers are being built).
 The following commands register each AzureML component
 used in the training/registration pipeline.
 ```
-az ml component create -f cloud/finetune-ptca.yml
-az ml component create -f cloud/huggingface.yml
-az ml component create -f cloud/process.yml
-az ml component create -f cloud/register_model.yml
+az ml component create -f components/finetune-ptca.yml
+az ml component create -f components/huggingface.yml
+az ml component create -f components/process.yml
+az ml component create -f components/register_model.yml
 ```
 
 ## Pipeline
@@ -57,7 +57,7 @@ command:
 az ml job create -f cloud/pipeline.yml
 ```
 
-This could take an hour or more to run (we're training and
+This take several minutes to run (we're training and
 registering a hefty language model).
 
 ## Endpoint
