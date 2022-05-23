@@ -17,6 +17,8 @@ The following steps will accomplish this task:
 ./provision.ps1 -name <YOUR_APP_NAME> -location <LOCATION|i.e. westus2>
 ```
 
+If you get an error saying that a resource deployment operation failed because you don't have enough quota for the Standard NC family of compute, follow the [instructions in the docs](https://docs.microsoft.com/en-us/azure/machine-learning/how-to-manage-quotas#request-quota-increases) to increase your quota.
+
 This is a simple [PowerShell script](https://github.com/Azure-Samples/locutus/blob/main/provision.ps1) 
 that calls an `az` CLI command to provision the resources 
 needed to create and run and AzureML workspace.
