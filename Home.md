@@ -2,6 +2,18 @@ This tutorial is designed to get you up and running with the
 end-to-end sample show at Microsoft BUILD 2022. This section
 is devoted to setting up your Azure Machine Learning Workspace
 
+## Prerequisites
+
+Generally, it is easier to run these exercises in the cloud (given that part
+of the exercise is creating custom environments). If you want to run these
+things locally you need to have either a virtual or [conda](https://docs.conda.io/en/latest/) environment that
+supports PyTorch. 
+
+Other requirements are:
+* An Azure subscription that you have the `Owner` Role to create resources.
+* [PowerShell v5.0+](https://docs.microsoft.com/en-us/powershell/scripting/overview?view=powershell-7.2)
+* [Azure Command-Line Interface (az-cli) v2.36.0+](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli)
+
 ## Setup
 Setup has been greatly simplified by the inclusion of bicep 
 templates that will correctly set up your AzureML Workspace
