@@ -1,7 +1,5 @@
 In the "Scaling responsible MLOps with Azure Machine Learning" breakout session you saw Minsoo walking through how to create and view the Responsible AI dashboard and scorecard in Azure Machine Learning (Azure ML).
 
-
-
 Azure ML currently supports both [model explanations](https://docs.microsoft.com/en-us/azure/machine-learning/how-to-machine-learning-interpretability-aml) and [model fairness](https://docs.microsoft.com/en-us/azure/machine-learning/how-to-machine-learning-fairness-aml) in public preview. As we expand our offerings under Responsible AI tools for AzureML users, this new feature brings pre-existing features and brand new offerings under one-stop-shop SDK package and studio UI dashboard:
 - Error Analysis (new): view and understand the error distributions of your model over your dataset via a decision tree map or heat map visualization.
 - Data Explorer: explore your dataset by feature sets and other metrics such as predicted Y or true Y
@@ -61,10 +59,13 @@ To run the script in powershell, from the repository root, run:
  ```
  This script will echo the supplied arguments and then pause briefly before continuing.
  
-### Generating Responsible AI Dashboard insights
+## Generating Responsible AI Dashboard insights
 Once you have created an Azure workspace and registered your components in the one-time setup above, you can create a Responsible AI dashboard via the CLI or SDK. Follow this [sample notebook](https://github.com/Azure/RAI-vNext-Preview/blob/main/examples/notebooks/responsibleaidashboard-programmer-regression-model-debugging.ipynb) to see how you can generate a Responsible AI dashboard via CLI or SDK. 
 
 Then follow the [how-to Microsoft docs](https://aka.ms/RAIdashboardUIOverview) on how to view the Responsible AI dashboard and scorecard in Azure ML studio.
+![RAIdashboardpivot](https://user-images.githubusercontent.com/13921500/170176949-b3dc6209-a95b-4906-ba4d-c752e440c694.png)
+
+![RAIdashboard_Error analysis](https://user-images.githubusercontent.com/13921500/170177024-bc44ff4c-2deb-454e-97d1-3bd6b7c3b87e.png)
 
 ## Limitations
 
