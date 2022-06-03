@@ -23,7 +23,15 @@ of the sample.
 The following steps will accomplish this task:
 
 1. Clone the repo
-2. Run this PowerShell Command with the desired name of your
+2. Login to your azure account using the Azure CLI (this will open a browser and ask for credentials - the output will be the list of subscriptions available in your account):
+```
+az login
+```
+3. Select your default subscription (from the output subscription list from above):
+```
+az account set --subscription <YOUR_SUB_GUID>
+```
+4. Run this PowerShell Command with the desired name of your
    app (something unique) and the desired [Azure Region](https://azure.microsoft.com/en-us/global-infrastructure/services/?products=machine-learning-service&regions=asia-pacific-east,asia-pacific-southeast,australia-central,australia-east,australia-southeast,brazil-south,canada-central,canada-east,central-india,china-east,china-east-2,china-non-regional,china-north,china-north-2,china-north-3,europe-north,europe-west,france-central,germany-west-central,japan-east,japan-west,korea-central,norway-east,south-africa-north,south-india,sweden-central,switzerland-north,uae-north,united-kingdom-south,united-kingdom-west,us-central,us-east,us-east-2,us-north-central,us-south-central,us-west,us-west-2,us-west-3,us-west-central,non-regional)
 ```
 ./provision.ps1 -name <YOUR_APP_NAME> -location <LOCATION|i.e. westus2>
