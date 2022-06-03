@@ -38,9 +38,11 @@ After setting the kernel you should be able to run the entire notebook (this one
 The `train.ipynb` notebook has the code to finetune GPT-2 using
 the Iliad and the Odyssey written by Homer. The training takes
 about 2 hours to complete end-to-end and looks something like
-this when running:
+this when running (make sure to select the `Python 3.8 - Pytorch and Tensorflow` kernel as described [above](https://github.com/Azure-Samples/locutus/wiki/Notebooks#initial-model)):
 
 ![Training Notebook](images/notebooks/train.png)
+
+
 
 ## Summary
 
